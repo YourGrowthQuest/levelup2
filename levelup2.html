@@ -1,0 +1,698 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2575.6">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; min-height: 14.0px}
+  </style>
+</head>
+<body>
+<p class="p1">&lt;!DOCTYPE html&gt;</p>
+<p class="p1">&lt;html lang="en"&gt;</p>
+<p class="p1">&lt;head&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta charset="UTF-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;title&gt;Gamified Habit Tracker&lt;/title&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script src="https://cdn.tailwindcss.com"&gt;&lt;/script&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;style&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>body {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-family: 'Inter', sans-serif;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #f0f2f5;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>display: flex;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>justify-content: center;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>align-items: flex-start; /* Align to top for better scrolling on small screens */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>min-height: 100vh;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #ffffff;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 1.5rem; /* Rounded corners for the main container */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 2.5rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>width: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>max-width: 900px;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-bar-container {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #e0e0e0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 9999px; /* Fully rounded */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 12px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>overflow: hidden;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.progress-bar {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #3b82f6; /* Blue-500 */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>height: 100%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 9999px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: width 0.5s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.badge-icon {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>font-size: 1.5rem; /* Adjust size as needed */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>line-height: 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.message-box {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>position: fixed;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>top: 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>left: 50%;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transform: translateX(-50%);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>background-color: #4CAF50; /* Green */</p>
+<p class="p1"><span class="Apple-converted-space">            </span>color: white;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>padding: 15px 20px;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>border-radius: 0.75rem;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>z-index: 1000;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 0;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>transition: opacity 0.5s ease-in-out;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>.message-box.show {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>opacity: 1;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/style&gt;</p>
+<p class="p1">&lt;/head&gt;</p>
+<p class="p1">&lt;body class="bg-gray-100 flex items-center justify-center min-h-screen p-4 sm:p-6 lg:p-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div class="container mx-auto p-6 bg-white rounded-3xl shadow-xl space-y-8 md:space-y-10"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;h1 class="text-4xl sm:text-5xl font-extrabold text-center text-gray-800 mb-8 tracking-tight"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>Level Up Your Habits! 🚀</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/h1&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="user-setup" class="bg-blue-50 p-6 rounded-2xl shadow-inner border border-blue-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;h2 class="text-2xl font-bold text-blue-700 mb-4"&gt;Welcome, Adventurer!&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;input type="text" id="username-input" placeholder="Enter your username"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="flex-grow p-3 border border-blue-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-gray-700 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;button id="set-username-btn"</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>class="w-full sm:w-auto px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg shadow-md hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition duration-200 ease-in-out transform hover:scale-105"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>Start Journey</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;div id="main-app" class="hidden"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-purple-50 p-6 rounded-2xl shadow-inner border border-purple-200 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold text-purple-700 mb-4"&gt;Your Progress&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p class="text-gray-700 mb-2"&gt;Hello, &lt;span id="display-username" class="font-semibold text-purple-800"&gt;&lt;/span&gt;!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="mb-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-lg font-semibold text-gray-800"&gt;Level: &lt;span id="user-level"&gt;1&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;p class="text-sm text-gray-600"&gt;Total XP: &lt;span id="user-total-xp"&gt;0&lt;/span&gt; / &lt;span id="xp-to-next-level-total"&gt;0&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="progress-bar-container mt-2"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div id="level-progress-bar" class="progress-bar" style="width: 0%;"&gt;&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-xl font-semibold text-gray-800 mt-6 mb-3"&gt;🏆 Your Badges:&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="no-badges-message" class="text-gray-500 italic mb-4"&gt;No badges earned yet.&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="badges-display" class="flex flex-wrap gap-3"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h3 class="text-xl font-semibold text-gray-800 mb-3 mt-6"&gt;Category Progress:&lt;/h3&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="category-progress-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-green-50 p-6 rounded-2xl shadow-inner border border-green-200 mb-8"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold text-green-700 mb-4"&gt;Add a New Habit&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div class="flex flex-col sm:flex-row items-center space-y-4 sm:space-y-0 sm:space-x-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;input type="text" id="new-habit-name" placeholder="E.g., Read 20 pages"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="flex-grow p-3 border border-green-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-gray-700 shadow-sm"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;select id="new-habit-category"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="w-full sm:w-auto p-3 border border-green-300 rounded-lg focus:ring-2 focus:ring-green-500 focus:border-transparent text-gray-700 shadow-sm bg-white"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value=""&gt;Select Category&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="diet"&gt;Diet&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="exercise"&gt;Exercise&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="reading"&gt;Reading&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="journaling"&gt;Journaling&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;option value="meditation"&gt;Meditation&lt;/option&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/select&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;button id="add-habit-btn"</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>class="w-full sm:w-auto px-6 py-3 bg-green-600 text-white font-semibold rounded-lg shadow-md hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 transition duration-200 ease-in-out transform hover:scale-105"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>Add Habit</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;div class="bg-yellow-50 p-6 rounded-2xl shadow-inner border border-yellow-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;h2 class="text-2xl font-bold text-yellow-700 mb-4"&gt;Your Habits&lt;/h2&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;p id="no-habits-message-list" class="text-gray-500 italic mb-4"&gt;No habits added yet. Add one above!&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>&lt;div id="habit-list" class="space-y-4"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;div id="message-box" class="message-box"&gt;&lt;/div&gt;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;script type="module"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Firebase imports (placeholder for future persistence)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// import { getFirestore, doc, getDoc, addDoc, setDoc, updateDoc, deleteDoc, onSnapshot, collection, query, where, addDoc, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Global variables for Firebase (will be provided by Canvas runtime)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : {};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// Initialize Firebase (even if not using Firestore yet, good for auth setup)</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let app;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let auth;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>// let db; // Uncomment if using Firestore</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>if (Object.keys(firebaseConfig).length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>app = initializeApp(firebaseConfig);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>auth = getAuth(app);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// db = getFirestore(app); // Uncomment if using Firestore</p>
+<p class="p1"><span class="Apple-converted-space">        </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>console.warn("Firebase config not found. Running without Firebase services.");</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Data Structures ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>class User {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>constructor(username) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.username = username;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.total_xp = 0;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.level = 1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.category_xp = {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>"diet": 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>"exercise": 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>"reading": 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>"journaling": 0,</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>"meditation": 0,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>};</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.badges = new Set();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.habits = {}; // Stores Habit objects by name</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>class Habit {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>constructor(name, category) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.name = name;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.category = category;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>this.completion_dates = []; // Stores Date objects</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Global State ---</p>
+<p class="p1"><span class="Apple-converted-space">        </span>let currentUser = null; // The currently active user object</p>
+<p class="p1"><span class="Apple-converted-space">        </span>const XP_REWARD_PER_HABIT = 10; // Define a constant for XP reward</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Core Game Logic Functions ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Calculates the XP required to reach the next level.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* XP requirements increase slowly at first and then more quickly.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {number} currentLevel The user's current level.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @returns {number} The XP required to reach the next level.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getXpForNextLevel(currentLevel) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (currentLevel &lt; 10) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return 10 + (currentLevel - 1) * 10;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (currentLevel &lt; 25) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return 100 + (currentLevel - 10) * 50;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return 1000 + (currentLevel - 25) * 200;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Defines the XP thresholds for each badge tier.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @returns {object} An object mapping badge tier names to XP thresholds.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getBadgeTiers() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"bronze": 100,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"silver": 300,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"gold": 600,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"platinum": 1000,</p>
+<p class="p1"><span class="Apple-converted-space">                </span>"master": 1500,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>};</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Returns the highest-tier badge earned for a given category's XP.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {string} category The habit category (e.g., "reading").</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {number} xp The XP accumulated in that category.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @returns {string|null} The badge name (e.g., "Master Reading") or null if no badge earned.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getBadgeName(category, xp) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const tiers = getBadgeTiers();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (xp &gt;= tiers["master"]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return `Master ${category.charAt(0).toUpperCase() + category.slice(1)}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (xp &gt;= tiers["platinum"]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return `Platinum ${category.charAt(0).toUpperCase() + category.slice(1)}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (xp &gt;= tiers["gold"]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return `Gold ${category.charAt(0).toUpperCase() + category.slice(1)}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (xp &gt;= tiers["silver"]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return `Silver ${category.charAt(0).toUpperCase() + category.slice(1)}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (xp &gt;= tiers["bronze"]) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return `Bronze ${category.charAt(0).toUpperCase() + category.slice(1)}`;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return null;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Maps badge names to specific Tailwind CSS classes for visual styling.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {string} badgeName The full name of the badge (e.g., "Bronze Reading", "Capstone of Habits").</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @returns {string} Tailwind CSS classes for the badge's visual style.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function getBadgeStyleClasses(badgeName) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (badgeName.includes("Capstone")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Enhanced Capstone styling</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return "bg-gradient-to-br from-yellow-300 via-purple-500 to-pink-500 text-white text-lg font-extrabold shadow-2xl transform scale-110 ring-4 ring-yellow-400 animate-pulse";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (badgeName.includes("Master")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return "bg-gradient-to-r from-gray-700 to-gray-900 text-yellow-300 font-bold shadow-md ring-1 ring-gray-600";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (badgeName.includes("Platinum")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return "bg-gradient-to-r from-blue-400 to-blue-600 text-white font-semibold shadow-sm";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (badgeName.includes("Gold")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return "bg-yellow-500 text-white font-semibold shadow-sm";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (badgeName.includes("Silver")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return "bg-gray-300 text-gray-800 font-medium";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (badgeName.includes("Bronze")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return "bg-amber-700 text-white font-medium";</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return "bg-gray-200 text-gray-700"; // Default</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Checks if the user has earned all 'Master' badges and unlocks/revokes the Capstone Badge.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {User} user The current user object.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function checkForCapstoneBadge(user) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let allMasterBadges = true;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (const category in user.category_xp) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const badge = getBadgeName(category, user.category_xp[category]);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!badge || !badge.includes("Master")) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>allMasterBadges = false;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>break;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (allMasterBadges &amp;&amp; !user.badges.has("Capstone of Habits")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>user.badges.add("Capstone of Habits");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("✨ You've earned the Capstone of Habits! ✨", "success");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (!allMasterBadges &amp;&amp; user.badges.has("Capstone of Habits")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>user.badges.delete("Capstone of Habits");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("💔 Capstone of Habits revoked. Keep striving!", "info");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Adds a new habit for the user.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {string} habitName The name of the new habit.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {string} category The category the habit belongs to.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function addHabit(habitName, category) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentUser) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Please set your username first!", "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!habitName || !category) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Please enter a habit name and select a category.", "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentUser.category_xp.hasOwnProperty(category)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Invalid category. Please choose from the provided options.", "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (currentUser.habits.hasOwnProperty(habitName)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage(`'${habitName}' already exists.`, "info");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentUser.habits[habitName] = new Habit(habitName, category);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage(`'${habitName}' habit added to the '${category}' category.`, "success");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Checks if a habit in the given category has already been completed today.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {string} category The category to check.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @returns {boolean} True if a habit in this category was completed today, false otherwise.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function hasCategoryBeenCompletedToday(category) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const today = new Date().toDateString();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (const habitName in currentUser.habits) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const habit = currentUser.habits[habitName];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (habit.category === category) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>for (const completionDate of habit.completion_dates) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>if (completionDate.toDateString() === today) {</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>return true;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>return false;</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Records a habit completion, awards XP, and checks for level-ups and new badges.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {string} habitName The name of the habit to complete.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function completeHabit(habitName) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentUser) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Please set your username first!", "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentUser.habits.hasOwnProperty(habitName)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage(`Error: Habit '${habitName}' not found.`, "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const habit = currentUser.habits[habitName];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Check if a habit in this category has already been completed today</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (hasCategoryBeenCompletedToday(habit.category)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage(`You've already completed a habit in the '${habit.category.charAt(0).toUpperCase() + habit.category.slice(1)}' category today!`, "warning");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>habit.completion_dates.push(new Date());</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Award XP</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentUser.total_xp += XP_REWARD_PER_HABIT;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentUser.category_xp[habit.category] += XP_REWARD_PER_HABIT;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage(`✅ Completed '${habitName}'. Gained ${XP_REWARD_PER_HABIT} XP!`, "success");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Check for a level-up</p>
+<p class="p1"><span class="Apple-converted-space">            </span>let xpRequiredForNextLevel = getXpForNextLevel(currentUser.level);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>while (currentUser.total_xp &gt;= xpRequiredForNextLevel) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentUser.total_xp -= xpRequiredForNextLevel;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentUser.level += 1;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage(`🎉 Congratulations! You have reached Level ${currentUser.level}!`, "success");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>xpRequiredForNextLevel = getXpForNextLevel(currentUser.level); // Update XP for the new level</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Re-evaluate all badges after XP change</p>
+<p class="p1"><span class="Apple-converted-space">            </span>reEvaluateBadges(currentUser);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>checkForCapstoneBadge(currentUser); // Re-check capstone after other badges</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Undoes the last completion of a habit, subtracts XP, and potentially reverts levels/badges.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {string} habitName The name of the habit to undo.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function undoCompleteHabit(habitName) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentUser) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Please set your username first!", "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentUser.habits.hasOwnProperty(habitName)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage(`Error: Habit '${habitName}' not found.`, "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const habit = currentUser.habits[habitName];</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (habit.completion_dates.length === 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage(`No completions to undo for '${habitName}'.`, "info");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Remove the last completion date</p>
+<p class="p1"><span class="Apple-converted-space">            </span>habit.completion_dates.pop();</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Subtract XP</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentUser.total_xp = Math.max(0, currentUser.total_xp - XP_REWARD_PER_HABIT);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>currentUser.category_xp[habit.category] = Math.max(0, currentUser.category_xp[habit.category] - XP_REWARD_PER_HABIT);</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage(`↩️ Undid last completion of '${habitName}'. Lost ${XP_REWARD_PER_HABIT} XP.`, "info");</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Revert level if necessary</p>
+<p class="p1"><span class="Apple-converted-space">            </span>while (currentUser.level &gt; 1 &amp;&amp; currentUser.total_xp &lt; getXpForNextLevel(currentUser.level - 1)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentUser.level--;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// When leveling down, you 'regain' the XP that was required for the level you just left.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// This makes the XP calculation consistent for the new lower level.</p>
+<p class="p1"><span class="Apple-converted-space">                </span>currentUser.total_xp += getXpForNextLevel(currentUser.level);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage(`📉 You have reverted to Level ${currentUser.level}.`, "info");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Re-evaluate all badges after XP change</p>
+<p class="p1"><span class="Apple-converted-space">            </span>reEvaluateBadges(currentUser);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>checkForCapstoneBadge(currentUser); // Re-check capstone after other badges</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Removes a habit entirely without deducting associated XP.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {string} habitName The name of the habit to remove.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function removeHabit(habitName) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentUser) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage("Please set your username first!", "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentUser.habits.hasOwnProperty(habitName)) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>showMessage(`Error: Habit '${habitName}' not found.`, "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>return;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Delete the habit from the user's list</p>
+<p class="p1"><span class="Apple-converted-space">            </span>delete currentUser.habits[habitName];</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// No XP deduction, level reversion, or badge re-evaluation needed here</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// as per the new requirement to keep all prior XP/levels/badges.</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>showMessage(`🗑️ Habit '${habitName}' removed. Your earned XP and progress remain!`, "info"); // Changed message type to info as no XP is lost</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Re-evaluates all category badges for the user based on current XP.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* This function is called after any XP change (gain or loss).</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {User} user The current user object.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function reEvaluateBadges(user) {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const oldBadges = new Set(user.badges); // Snapshot of current badges</p>
+<p class="p1"><span class="Apple-converted-space">            </span>user.badges.clear(); // Clear all non-Capstone badges</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (const category in user.category_xp) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const badgeName = getBadgeName(category, user.category_xp[category]);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (badgeName) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>user.badges.add(badgeName);</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Add back Capstone if it was there (it's handled by checkForCapstoneBadge)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (oldBadges.has("Capstone of Habits")) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>user.badges.add("Capstone of Habits");</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Notify about lost badges</p>
+<p class="p1"><span class="Apple-converted-space">            </span>oldBadges.forEach(oldBadge =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (!user.badges.has(oldBadge) &amp;&amp; oldBadge !== "Capstone of Habits") {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showMessage(`⬇️ Badge Lost: ${oldBadge}.`, "info");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- UI Update Functions ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Displays a temporary message box notification.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {string} message The message to display.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* @param {string} type The type of message (e.g., 'success', 'error', 'info').</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function showMessage(message, type = 'info') {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const msgBox = document.getElementById('message-box');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>msgBox.textContent = message;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>msgBox.className = 'message-box show'; // Reset classes</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (type === 'success') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>msgBox.style.backgroundColor = '#4CAF50'; // Green</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (type === 'error') {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>msgBox.style.backgroundColor = '#f44336'; // Red</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else if (type === 'warning') { // New warning type for warnings</p>
+<p class="p1"><span class="Apple-converted-space">                </span>msgBox.style.backgroundColor = '#ffc107'; // Amber/Yellow</p>
+<p class="p1"><span class="Apple-converted-space">                </span>msgBox.style.color = '#333'; // Dark text for warning</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>msgBox.style.backgroundColor = '#2196F3'; // Blue (info)</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>setTimeout(() =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>msgBox.classList.remove('show');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}, 3000); // Message disappears after 3 seconds</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>/**</p>
+<p class="p1"><span class="Apple-converted-space">         </span>* Updates all UI elements based on the current user's state.</p>
+<p class="p1"><span class="Apple-converted-space">         </span>*/</p>
+<p class="p1"><span class="Apple-converted-space">        </span>function updateUI() {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (!currentUser) return;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update User Status</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('display-username').textContent = currentUser.username;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('user-level').textContent = currentUser.level;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('user-total-xp').textContent = currentUser.total_xp;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const xpNeeded = getXpForNextLevel(currentUser.level);</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('xp-to-next-level-total').textContent = xpNeeded;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>const progressPercentage = (currentUser.total_xp / xpNeeded) * 100;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('level-progress-bar').style.width = `${Math.min(progressPercentage, 100)}%`;</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update Category Progress</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const categoryProgressContainer = document.getElementById('category-progress-container');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>categoryProgressContainer.innerHTML = ''; // Clear previous content</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>for (const category in currentUser.category_xp) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const xp = currentUser.category_xp[category];</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const categoryBadge = getBadgeName(category, xp) || 'No Badge';</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const categoryElement = `</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;div class="bg-white p-4 rounded-xl shadow-sm border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="font-semibold text-gray-700"&gt;${category.charAt(0).toUpperCase() + category.slice(1)}:&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-gray-600"&gt;${xp} XP&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;p class="text-sm text-gray-600"&gt;Badge: &lt;span class="font-medium text-purple-600"&gt;${categoryBadge}&lt;/span&gt;&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>categoryProgressContainer.innerHTML += categoryElement;</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update Badges Display</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const badgesDisplay = document.getElementById('badges-display');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const noBadgesMessage = document.getElementById('no-badges-message'); // Get the element</p>
+<p class="p1"><span class="Apple-converted-space">            </span>badgesDisplay.innerHTML = ''; // Clear previous badge elements</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (currentUser.badges.size &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>noBadgesMessage.classList.add('hidden'); // Hide the "No badges yet" message</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const sortedBadges = Array.from(currentUser.badges).sort();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>sortedBadges.forEach(badge =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Get the appropriate style classes for the badge</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const badgeStyleClasses = getBadgeStyleClasses(badge);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const badgeElement = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-medium shadow-sm ${badgeStyleClasses}"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>${badge.includes("Capstone") ? '🌟' : (badge.includes("Master") ? '✨' : (badge.includes("Platinum") ? '💎' : (badge.includes("Gold") ? '🏆' : (badge.includes("Silver") ? '🥈' : '🥉'))))} ${badge}</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/span&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>badgesDisplay.innerHTML += badgeElement;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>noBadgesMessage.classList.remove('hidden'); // Show the "No badges yet" message</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Update Habit List</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const habitList = document.getElementById('habit-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>const noHabitsMessageList = document.getElementById('no-habits-message-list');</p>
+<p class="p1"><span class="Apple-converted-space">            </span>habitList.innerHTML = ''; // Clear previous content</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (Object.keys(currentUser.habits).length &gt; 0) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>noHabitsMessageList.classList.add('hidden'); // Hide the "No habits added yet" message</p>
+<p class="p1"><span class="Apple-converted-space">                </span>for (const habitName in currentUser.habits) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const habit = currentUser.habits[habitName];</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>const habitElement = `</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;div class="flex flex-col sm:flex-row items-center justify-between bg-white p-4 rounded-xl shadow-sm border border-gray-200"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="font-semibold text-gray-800"&gt;${habit.name}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;p class="text-sm text-gray-500"&gt;Category: ${habit.category.charAt(0).toUpperCase() + habit.category.slice(1)}&lt;/p&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;div class="flex space-x-2 mt-3 sm:mt-0"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button data-habit-name="${habit.name}"</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>class="complete-habit-btn px-5 py-2 bg-blue-500 text-white font-semibold rounded-lg shadow-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-400 focus:ring-offset-2 transition duration-200 ease-in-out transform hover:scale-105"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Complete</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button data-habit-name="${habit.name}"</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>class="undo-habit-btn px-5 py-2 bg-gray-400 text-white font-semibold rounded-lg shadow-md hover:bg-gray-500 focus:outline-none focus:ring-2 focus:ring-gray-300 focus:ring-offset-2 transition duration-200 ease-in-out transform hover:scale-105"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Undo</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;button data-habit-name="${habit.name}"</p>
+<p class="p1"><span class="Apple-converted-space">                                        </span>class="remove-habit-btn px-5 py-2 bg-red-500 text-white font-semibold rounded-lg shadow-md hover:bg-red-600 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 transition duration-200 ease-in-out transform hover:scale-105"&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                                    </span>Remove</p>
+<p class="p1"><span class="Apple-converted-space">                                </span>&lt;/button&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                            </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>`;</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>habitList.innerHTML += habitElement;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                </span>// Add event listeners to newly created "Complete", "Undo", and "Remove" buttons</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelectorAll('.complete-habit-btn').forEach(button =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.addEventListener('click', (event) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const habitName = event.target.dataset.habitName;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>completeHabit(habitName);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelectorAll('.undo-habit-btn').forEach(button =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.addEventListener('click', (event) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const habitName = event.target.dataset.habitName;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>undoCompleteHabit(habitName);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>document.querySelectorAll('.remove-habit-btn').forEach(button =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>button.addEventListener('click', (event) =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>const habitName = event.target.dataset.habitName;</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>removeHabit(habitName);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>});</p>
+<p class="p1"><span class="Apple-converted-space">                </span>});</p>
+<p class="p1"><span class="Apple-converted-space">            </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>noHabitsMessageList.classList.remove('hidden'); // Show the "No habits added yet" message</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>}</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>// --- Event Listeners ---</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">        </span>document.addEventListener('DOMContentLoaded', async () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Attempt to sign in anonymously if Firebase is initialized</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (auth) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>try {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>if (initialAuthToken) {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>await signInWithCustomToken(auth, initialAuthToken);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>console.log("Signed in with custom token.");</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>await signInAnonymously(auth);</p>
+<p class="p1"><span class="Apple-converted-space">                        </span>console.log("Signed in anonymously.");</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>}</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// You can get the user ID here if needed for Firestore</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// const userId = auth.currentUser?.uid || crypto.randomUUID();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} catch (error) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>console.error("Firebase Auth Error:", error);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// Fallback if auth fails</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>// In a real app, you might want to show an error message to the user</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p2"><span class="Apple-converted-space">            </span></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// This is the correct place to add the main event listeners,</p>
+<p class="p1"><span class="Apple-converted-space">            </span>// once the DOM is fully loaded and before user interaction.</p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('set-username-btn').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const usernameInput = document.getElementById('username-input');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const username = usernameInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (username) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>currentUser = new User(username);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('user-setup').classList.add('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>document.getElementById('main-app').classList.remove('hidden');</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showMessage("Please enter a username to start your journey!", "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>document.getElementById('add-habit-btn').addEventListener('click', () =&gt; {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const habitNameInput = document.getElementById('new-habit-name');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const habitCategorySelect = document.getElementById('new-habit-category');</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const name = habitNameInput.value.trim();</p>
+<p class="p1"><span class="Apple-converted-space">                </span>const category = habitCategorySelect.value;</p>
+<p class="p1"><span class="Apple-converted-space">                </span>if (name &amp;&amp; category) {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>addHabit(name, category);</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>habitNameInput.value = ''; // Clear the input field</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>habitCategorySelect.value = ''; // Clear the select field</p>
+<p class="p1"><span class="Apple-converted-space">                </span>} else {</p>
+<p class="p1"><span class="Apple-converted-space">                    </span>showMessage("Please provide both a habit name and a category.", "error");</p>
+<p class="p1"><span class="Apple-converted-space">                </span>}</p>
+<p class="p1"><span class="Apple-converted-space">            </span>});</p>
+<p class="p2"><br></p>
+<p class="p1"><span class="Apple-converted-space">            </span>// Initial UI update on page load</p>
+<p class="p1"><span class="Apple-converted-space">            </span>if (currentUser) {</p>
+<p class="p1"><span class="Apple-converted-space">                </span>updateUI();</p>
+<p class="p1"><span class="Apple-converted-space">            </span>}</p>
+<p class="p1"><span class="Apple-converted-space">        </span>});</p>
+<p class="p1"><span class="Apple-converted-space">    </span>&lt;/script&gt;</p>
+<p class="p1">&lt;/body&gt;</p>
+<p class="p1">&lt;/html&gt;</p>
+</body>
+</html>
